@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastro - Jogo de Casais{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="text-center mb-20">📝 Criar Conta</h2>
+    <p class="text-center mb-20">Cadastre-se para jogar sem limites</p>
+    
+    <!-- Exibir mensagens flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Nome de Usuário:</label>
+            <input type="text" id="username" name="username" required minlength="3" maxlength="20">
+            <small>Mínimo 3 caracteres, máximo 20</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Senha:</label>
+            <input type="password" id="password" name="password" required minlength="6">
+            <small>Mínimo 6 caracteres</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="confirm_password">Confirmar Senha:</label>
+            <input type="password" id="confirm_password" name="confirm_password" required>
+        </div>
+        
+        <div class="text-center">
+            <button type="submit" class="btn">🎮 Criar Conta</button>
+        </div>
+    </form>
+    
+    <div class="text-center mt-20">
+        <p>Já tem uma conta? <a href="{{ url_for('login') }}" class="btn btn-secondary">🔐 Fazer Login</a></p>
+        <p><a href="{{ url_for('home') }}" class="btn btn-secondary">🏠 Voltar ao Início</a></p>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="text-center mb-20">🎯 Vantagens do Cadastro</h3>
+    <div class="benefits">
+        <p><strong>🚀</strong> Jogue quantas vezes quiser</p>
+        <p><strong>📊</strong> Acompanhe suas estatísticas</p>
+        <p><strong>💾</strong> Salve suas sessões favoritas</p>
+        <p><strong>🎨</strong> Personalize sua experiência</p>
+        <p><strong>🏆</strong> Desbloqueie recursos exclusivos</p>
+        <p><strong>👥</strong> Conecte-se com outros casais</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="text-center mb-20">🔒 Privacidade e Segurança</h3>
+    <div class="privacy">
+        <p><strong>🛡️</strong> Seus dados são protegidos com criptografia</p>
+        <p><strong>🔐</strong> Senhas são armazenadas de forma segura</p>
+        <p><strong>📧</strong> Email usado apenas para recuperação de conta</p>
+        <p><strong>🚫</strong> Não compartilhamos seus dados pessoais</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: linear-gradient(45deg, #00b894, #00cec9);
+    color: white;
+}
+
+.alert-error {
+    background: linear-gradient(45deg, #e17055, #d63031);
+    color: white;
+}
+
+.benefits, .privacy {
+    text-align: left;
+    line-height: 1.8;
+}
+
+.benefits p, .privacy p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+small {
+    display: block;
+    margin-top: 5px;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+a {
+    color: #ff6b9d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+input:invalid {
+    border-color: #e17055;
+}
+
+input:valid {
+    border-color: #00b894;
+}
+</style>
+{% endblock %}

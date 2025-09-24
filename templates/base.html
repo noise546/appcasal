@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Jogo de Casais{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <h1>💕 Jogo de Casais 💕</h1>
+            <p>Uma experiência lúdica e sensual para casais</p>
+            
+            <!-- Informações de usuário -->
+            <div class="user-info">
+                {% if session.username %}
+                    <p>👤 Logado como: <strong>{{ session.username }}</strong></p>
+                    <a href="{{ url_for('logout') }}" class="btn btn-secondary btn-sm">🚪 Sair</a>
+                {% else %}
+                    <p>⚠️ Usuário não cadastrado - Limite: 3 jogos</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-secondary btn-sm">🔐 Login</a>
+                    <a href="{{ url_for('cadastro') }}" class="btn btn-sm">📝 Cadastrar</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Conteúdo principal -->
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+
+        <!-- Navegação -->
+        <nav class="nav-bottom">
+            <button class="btn btn-secondary" onclick="irParaHome()">🏠 Início</button>
+            <button class="btn btn-secondary" onclick="irParaConfig()">⚙️ Config</button>
+        </nav>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html> 

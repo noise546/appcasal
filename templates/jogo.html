@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Jogo - Jogo de Casais{% endblock %}
+
+{% block content %}
+<div class="jogo-container">
+    <div class="jogadores">
+        <div class="jogador">
+            <span>{{ nome1 }}</span>
+        </div>
+        
+        <button class="btn-go" id="btn-go" onclick="console.log('Botão GO clicado!'); sortearDesafio();">
+            GO
+        </button>
+        
+        <div class="jogador">
+            <span>{{ nome2 }}</span>
+        </div>
+    </div>
+    
+    <!-- Container para mostrar o desafio sorteado -->
+    <div class="desafio-container" style="display: none;">
+        <!-- O desafio será inserido aqui via JavaScript -->
+    </div>
+    
+    <div class="text-center mt-20">
+        <button class="btn btn-secondary" onclick="voltar()">⬅️ Voltar</button>
+        <button class="btn" onclick="irParaConfig()">⚙️ Configurações</button>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="text-center mb-20">🎲 Como Jogar</h3>
+    <div class="instrucoes">
+        <p><strong>1.</strong> Clique no botão "GO" para sortear um desafio</p>
+        <p><strong>2.</strong> Leia o desafio em voz alta</p>
+        <p><strong>3.</strong> Execute o desafio com seu parceiro</p>
+        <p><strong>4.</strong> Clique em "Próximo Desafio" para continuar</p>
+        <p><strong>5.</strong> Divirta-se e seja respeitoso! 💕</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/debug.js') }}"></script>
+<script>
+    // Inicializar debug das categorias
+    var categoriasData = {{ categorias|tojson|safe }};
+    var nome1Data = '{{ nome1|safe }}';
+    var nome2Data = '{{ nome2|safe }}';
+    inicializarDebugCategorias(categoriasData, nome1Data, nome2Data);
+</script>
+{% endblock %} 

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Categorias - Jogo de Casais{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="text-center mb-20">🎯 Escolha as Categorias</h2>
+    <p class="text-center mb-20">Selecione uma ou mais categorias para personalizar sua experiência</p>
+    
+    <!-- Indicador de categorias selecionadas -->
+    <div class="categorias-info">
+        <div class="categorias-contador">
+            <span id="contador-categorias">0</span> categoria(s) selecionada(s)
+        </div>
+        <div class="categorias-selecionadas" id="categorias-selecionadas">
+            <!-- Categorias selecionadas aparecerão aqui -->
+        </div>
+    </div>
+    
+    <div class="categorias-grid">
+        <div class="categoria-card" data-categoria="Leve">
+            <div class="categoria-icon">😊</div>
+            <h3>Leve</h3>
+            <p>Carinhos e massagens suaves</p>
+            <div class="categoria-check">✓</div>
+        </div>
+        
+        <div class="categoria-card" data-categoria="Preliminares">
+            <div class="categoria-icon">💋</div>
+            <h3>Preliminares</h3>
+            <p>Beijos e carinhos sensuais</p>
+            <div class="categoria-check">✓</div>
+        </div>
+        
+        <div class="categoria-card" data-categoria="Oral">
+            <div class="categoria-icon">👄</div>
+            <h3>Oral</h3>
+            <p>Sexo oral e técnicas avançadas</p>
+            <div class="categoria-check">✓</div>
+        </div>
+        
+        <div class="categoria-card" data-categoria="Anal">
+            <div class="categoria-icon">🍑</div>
+            <h3>Anal</h3>
+            <p>Exploração anal com cuidado</p>
+            <div class="categoria-check">✓</div>
+        </div>
+        
+    </div>
+    
+    <form id="form-categorias" class="text-center">
+        <button type="submit" class="btn btn-continuar" disabled>🎮 Começar Jogo</button>
+    </form>
+    
+    <!-- Botão de teste para debug -->
+    <div class="text-center mt-20">
+        <button type="button" class="btn btn-secondary" onclick="testarCategorias()">🔍 Testar Categorias</button>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="text-center mb-20">⚠️ Aviso Importante</h3>
+    <div class="aviso">
+        <p><strong>•</strong> Este jogo é destinado apenas para adultos (+18)</p>
+        <p><strong>•</strong> Respeite sempre os limites do seu parceiro</p>
+        <p><strong>•</strong> Use proteção quando necessário</p>
+        <p><strong>•</strong> Comunicação é fundamental</p>
+        <p><strong>•</strong> Se algo não estiver confortável, pare imediatamente</p>
+    </div>
+</div>
+{% endblock %} 

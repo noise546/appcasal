@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Jogo de Casais{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="text-center mb-20">🔐 Login</h2>
+    <p class="text-center mb-20">Faça login para jogar sem limites</p>
+    
+    <!-- Exibir mensagens flash -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ 'success' if category == 'success' else 'error' }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="username">Nome de Usuário:</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Senha:</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        
+        <div class="text-center">
+            <button type="submit" class="btn">🚀 Entrar</button>
+        </div>
+    </form>
+    
+    <div class="text-center mt-20">
+        <p>Não tem uma conta? <a href="{{ url_for('cadastro') }}" class="btn btn-secondary">📝 Cadastrar</a></p>
+        <p><a href="{{ url_for('home') }}" class="btn btn-secondary">🏠 Voltar ao Início</a></p>
+    </div>
+</div>
+
+<div class="card">
+    <h3 class="text-center mb-20">💡 Por que fazer login?</h3>
+    <div class="benefits">
+        <p><strong>✅</strong> Jogue sem limites de tentativas</p>
+        <p><strong>✅</strong> Salve suas sessões de jogo</p>
+        <p><strong>✅</strong> Acesse estatísticas dos seus jogos</p>
+        <p><strong>✅</strong> Personalize sua experiência</p>
+        <p><strong>⚠️</strong> Usuários não cadastrados: apenas 3 jogos</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<style>
+.alert {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background: linear-gradient(45deg, #00b894, #00cec9);
+    color: white;
+}
+
+.alert-error {
+    background: linear-gradient(45deg, #e17055, #d63031);
+    color: white;
+}
+
+.benefits {
+    text-align: left;
+    line-height: 1.8;
+}
+
+.benefits p {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+a {
+    color: #ff6b9d;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock %}

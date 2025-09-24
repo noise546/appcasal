@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Configurações - Jogo de Casais{% endblock %}
+
+{% block content %}
+<div class="config-container">
+    <div class="config-section">
+        <h3>➕ Adicionar Novo Desafio</h3>
+        <form id="form-novo-desafio">
+            <div class="form-group">
+                <label for="nova-categoria">Categoria:</label>
+                <select id="nova-categoria" required>
+                    <option value="">Selecione uma categoria</option>
+                    <option value="Leve">Leve</option>
+                    <option value="Preliminares">Preliminares</option>
+                    <option value="Oral">Oral</option>
+                    <option value="Anal">Anal</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="nova-descricao">Descrição do Desafio:</label>
+                <textarea id="nova-descricao" rows="3" placeholder="Descreva o desafio de forma clara e respeitosa" required></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="novo-nivel">Nível:</label>
+                <select id="novo-nivel" required>
+                    <option value="">Selecione o nível</option>
+                    <option value="Leve">Leve</option>
+                    <option value="Médio">Médio</option>
+                    <option value="Alto">Alto</option>
+                    <option value="Extremo">Extremo</option>
+                </select>
+            </div>
+            
+            <div class="text-center">
+                <button type="submit" class="btn">💾 Salvar Desafio</button>
+            </div>
+        </form>
+    </div>
+    
+    <div class="config-section">
+        <h3>📋 Desafios Existentes</h3>
+        <div class="desafios-lista">
+            <!-- Os desafios serão carregados aqui via JavaScript -->
+        </div>
+        <div class="text-center">
+            <button class="btn btn-secondary" onclick="carregarDesafios()">🔄 Atualizar Lista</button>
+        </div>
+    </div>
+    
+    <div class="config-section">
+        <h3>🗑️ Remover Categoria</h3>
+        <div class="config-options">
+            <p><strong>⚠️ Ação Irreversível:</strong> Remover a categoria "Extremo" e todos os seus desafios</p>
+            <div class="text-center">
+                <button class="btn btn-danger" onclick="removerCategoriaExtremo()">🔥 Remover Categoria "Extremo"</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="config-section">
+        <h3>⚙️ Configurações Gerais</h3>
+        <div class="config-options">
+            <p><strong>•</strong> Intensidade dos desafios pode ser ajustada nas categorias</p>
+            <p><strong>•</strong> Você pode adicionar seus próprios desafios personalizados</p>
+            <p><strong>•</strong> Todos os desafios são revisados para segurança</p>
+            <p><strong>•</strong> Respeite sempre os limites do seu parceiro</p>
+        </div>
+    </div>
+    
+    <div class="text-center">
+        <button class="btn btn-secondary" onclick="voltar()">⬅️ Voltar</button>
+        <button class="btn" onclick="irParaHome()">🏠 Início</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Carregar desafios ao entrar na página
+    document.addEventListener('DOMContentLoaded', function() {
+        carregarDesafios();
+    });
+</script>
+{% endblock %} 
